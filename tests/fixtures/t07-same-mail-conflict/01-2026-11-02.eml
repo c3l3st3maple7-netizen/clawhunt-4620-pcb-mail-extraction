@@ -1,0 +1,14 @@
+From: Priya Nair <priya.nair@example-buyer.com>
+To: engineering@example-pcb.com
+Subject: Nair Systems - layer build
+Date: Mon, 02 Nov 2026 12:00:00 +0530
+Message-ID: <01-2026-11-02@example-buyer.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Copper weight 1 oz on the outer layers.
+
+Inner layers should be 0.5 oz copper.
+
+Priya

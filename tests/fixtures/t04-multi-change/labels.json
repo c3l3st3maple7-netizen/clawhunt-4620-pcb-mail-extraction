@@ -1,0 +1,27 @@
+{
+ "thread": "t04-multi-change",
+ "notes": "Three values over time with a TBD hold in between; a requirement left open at the end.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed",
+   "changes": 2
+  },
+  {
+   "item": "layer_count",
+   "value": "4",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": null,
+   "status": "needs_review"
+  }
+ ],
+ "not_requirements": [
+  "4.20",
+  "100 pcs",
+  "21 days"
+ ]
+}

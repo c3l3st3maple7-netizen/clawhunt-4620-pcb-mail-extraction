@@ -1,0 +1,26 @@
+{
+ "thread": "t10-msg-and-broken",
+ "notes": "Two real .msg files, one unreadable file that must not stop the thread, plain and .eml mails.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.2 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "OSP",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "red",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "2.20",
+  "200 pcs",
+  "9 days"
+ ]
+}

@@ -1,0 +1,18 @@
+From: John Carter <john.carter@example-buyer.com>
+To: engineering@example-pcb.com
+Subject: Re: PO-8841 - thickness change
+Date: Fri, 06 Nov 2026 08:40:00 +0000
+Message-ID: <03-2026-11-06@example-buyer.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Team,
+
+We need the board thickness at 2.0 mm now, changed from 1.60 mm - the enclosu=
+re changed after the mechanical review. Nothing else on the stack-up moves.
+
+Also please change the surface finish to ENIG with 3-5 microinch gold. Ignore=
+ the HASL note on the drawing for this order; per this email.
+
+John

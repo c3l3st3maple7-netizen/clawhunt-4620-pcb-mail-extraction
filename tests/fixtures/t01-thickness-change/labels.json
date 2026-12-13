@@ -1,0 +1,56 @@
+{
+ "thread": "t01-thickness-change",
+ "notes": "Narrative sentences, a later change with 'changed from', a drawing override, motor-wording commercial tail.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "2 mm",
+   "status": "confirmed",
+   "changes": 1
+  },
+  {
+   "item": "copper_weight",
+   "value": "1 oz",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "6",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "ENIG",
+   "status": "confirmed",
+   "overrides": 1
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "matte black",
+   "status": "confirmed"
+  },
+  {
+   "item": "legend_color",
+   "value": "white",
+   "status": "confirmed"
+  },
+  {
+   "item": "impedance",
+   "value": "90 ohm ±10%",
+   "status": "confirmed"
+  },
+  {
+   "item": "base_material",
+   "value": "FR-4 Tg170",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "2.40",
+  "2.55",
+  "15 working days",
+  "18 days",
+  "500 pcs",
+  "invoice"
+ ]
+}

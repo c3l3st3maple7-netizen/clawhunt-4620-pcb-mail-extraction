@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install "ruff==0.8.4" "mypy==1.13.0" "pytest==8.3.4"
+
+      - name: Lint (ruff)
+        run: python -m ruff check .
+
+      - name: Type check (mypy)
+        run: python -m mypy
+
+      - name: Unit and regression tests (pytest)
+        run: python -m pytest -q
+
+      - name: Acceptance metrics on the shipped test set
+        run: python scripts/score_testset.py --fixtures tests/fixtures --md score-report.md
+
+      - name: Regenerate test set and re-score (idempotence)
+        run: |
+          python scripts/make_testset.py
+          python scripts/score_testset.py --fixtures tests/fixtures > /dev/null
+
+      - name: CLI smoke test
+        run: |
+          python -m pcb_mail.cli --input tests/fixtures/t01-thickness-change --out /tmp/out.json
+          python -m pcb_mail.cli --input tests/fixtures --batch --out /tmp/all.json
+          python - <<'PY'
+          import json
+          payload = json.load(open('/tmp/out.json'))
+          assert payload['stats']['requirements'] >= 8, payload['stats']
+          batch = json.load(open('/tmp/all.json'))
+          assert len(batch['threads']) == 13
+          assert sum(t['stats']['mails'] for t in batch['threads']) == 67
+          print('smoke ok', payload['stats'])
+          PY
+
+      - name: Upload score report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: score-report-${{ matrix.python-version }}
+          path: score-report.md
+          if-no-files-found: ignore

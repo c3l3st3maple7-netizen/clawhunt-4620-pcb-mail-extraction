@@ -1,0 +1,5 @@
+Date: Mon, 2 Nov 2026 09:00:00 +0000
+
+Board thickness 2.0 mm
+Layers 8
+Please start the tooling as soon as possible.

@@ -1,0 +1,35 @@
+{
+ "thread": "t05-html-only",
+ "notes": "HTML-only mails with &nbsp; and &amp; entities and a <br> signature block.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "ENIG",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "green",
+   "status": "confirmed"
+  },
+  {
+   "item": "legend_color",
+   "value": "black",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "8",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "2.80",
+  "1000 pcs"
+ ]
+}

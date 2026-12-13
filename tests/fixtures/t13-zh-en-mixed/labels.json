@@ -1,0 +1,66 @@
+{
+ "thread": "t13-zh-en-mixed",
+ "notes": "Chinese units (毫米/微米) and mixed-language mails in one thread.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "copper_weight",
+   "value": "35 um",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "6",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "ENIG",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "green",
+   "status": "confirmed"
+  },
+  {
+   "item": "legend_color",
+   "value": "white",
+   "status": "confirmed"
+  },
+  {
+   "item": "via_plug",
+   "value": "resin filled",
+   "status": "confirmed"
+  },
+  {
+   "item": "electrical_test",
+   "value": "100%",
+   "status": "confirmed"
+  },
+  {
+   "item": "acceptance_standard",
+   "value": "IPC-A-600 Class 2",
+   "status": "confirmed"
+  },
+  {
+   "item": "impedance",
+   "value": "90 ohm ±10%",
+   "status": "confirmed"
+  },
+  {
+   "item": "tolerance",
+   "value": "±0.1 mm",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "３.２",
+  "１０天",
+  "３００片"
+ ]
+}

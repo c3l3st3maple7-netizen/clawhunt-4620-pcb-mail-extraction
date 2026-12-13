@@ -1,0 +1,27 @@
+From: John Carter <john.carter@example-buyer.com>
+To: engineering@example-pcb.com
+Subject: PO-8841 LED driver board - build requirements
+Date: Mon, 02 Nov 2026 09:12:00 +0000
+Message-ID: <01-2026-11-02@example-buyer.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi team,
+
+Thanks for the call this morning. Please find the build requirements for PO-8=
+841 below.
+
+The finished board thickness after lamination and pressing must be 1.60 mm, a=
+nd the outline stays as sent. We want this order built on FR-4 with Tg 170 la=
+minate, same as the previous two lots.
+
+Stack-up is 6 layers. Copper is 1 oz on the outer layers.
+
+Unit price 2.40 USD per piece for 500 pcs, lead time 15 working days after PO=
+ confirmation.
+
+Best regards,
+John Carter
+Procurement, Example Buyer Ltd.
++1 408 555 0142

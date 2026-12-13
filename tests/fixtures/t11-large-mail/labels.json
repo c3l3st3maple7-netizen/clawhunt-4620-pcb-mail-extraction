@@ -1,0 +1,26 @@
+{
+ "thread": "t11-large-mail",
+ "notes": "One mail with 300 boilerplate clauses and a requirement buried in a long narrative paragraph.",
+ "requirements": [
+  {
+   "item": "impedance",
+   "value": "50 ohm ±10%",
+   "status": "confirmed"
+  },
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "4",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "5.10",
+  "150 pcs",
+  "25 days"
+ ]
+}

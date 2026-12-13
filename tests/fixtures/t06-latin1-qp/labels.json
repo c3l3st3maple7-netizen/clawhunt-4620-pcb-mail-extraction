@@ -1,0 +1,36 @@
+{
+ "thread": "t06-latin1-qp",
+ "notes": "ISO-8859-1 + quoted-printable bodies: the plus-minus sign arrives as =B1.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "tolerance",
+   "value": "±0.15 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "impedance",
+   "value": "100 ohm ±5%",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "ENIG",
+   "status": "confirmed"
+  },
+  {
+   "item": "base_material",
+   "value": "FR-4",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "1.95",
+  "300 pcs",
+  "10 days"
+ ]
+}

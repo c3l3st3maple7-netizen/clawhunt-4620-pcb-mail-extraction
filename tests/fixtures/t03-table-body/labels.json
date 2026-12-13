@@ -1,0 +1,56 @@
+{
+ "thread": "t03-table-body",
+ "notes": "Requirement table pasted into the mail body; corrections; via and electrical test wording.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "1.6 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "copper_weight",
+   "value": "1 oz",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "6",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "ENIG",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "blue",
+   "status": "confirmed"
+  },
+  {
+   "item": "legend_color",
+   "value": "white",
+   "status": "confirmed"
+  },
+  {
+   "item": "tolerance",
+   "value": "±0.2 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "electrical_test",
+   "value": "100% flying probe",
+   "status": "confirmed"
+  },
+  {
+   "item": "via_plug",
+   "value": "plugged and tented",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "3.10",
+  "250 pcs",
+  "12 days"
+ ]
+}

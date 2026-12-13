@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/pcb-mail/schema.json",
+  "title": "pcb-mail output (schema pcb-mail/2)",
+  "type": "object",
+  "required": ["tool", "generated_at", "thread", "mails", "requirements", "skipped_commercial", "stats", "warnings"],
+  "properties": {
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "schema"],
+      "properties": {
+        "name": {"const": "pcb-mail-extractor"},
+        "version": {"type": "string"},
+        "schema": {"const": "pcb-mail/2"}
+      }
+    },
+    "generated_at": {"type": "string", "format": "date-time"},
+    "thread": {"type": "string"},
+    "mails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "mail_number", "paragraphs"],
+        "properties": {
+          "file": {"type": "string"},
+          "subject": {"type": "string"},
+          "sender": {"type": "string"},
+          "date": {"type": "string"},
+          "mail_number": {"type": "integer", "minimum": 1},
+          "paragraphs": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "label", "value", "status", "quote", "source", "overrides", "change_log", "pending"],
+        "properties": {
+          "item": {
+            "enum": [
+              "board_thickness",
+              "copper_weight",
+              "layer_count",
+              "surface_finish",
+              "solder_mask_color",
+              "legend_color",
+              "impedance",
+              "tolerance",
+              "acceptance_standard",
+              "base_material",
+              "via_plug",
+              "electrical_test"
+            ]
+          },
+          "label": {"type": "string"},
+          "value": {"type": "string", "minLength": 1},
+          "status": {"enum": ["confirmed", "needs_review"]},
+          "quote": {"type": "string", "minLength": 1},
+          "source": {
+            "type": "object",
+            "required": ["file", "mail_number", "paragraph", "char_start", "char_end"],
+            "properties": {
+              "file": {"type": "string"},
+              "mail_number": {"type": "integer", "minimum": 1},
+              "paragraph": {"type": "integer", "minimum": 1},
+              "char_start": {"type": "integer", "minimum": 0},
+              "char_end": {"type": "integer", "minimum": 0}
+            }
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["supersedes", "quote", "source"],
+              "properties": {
+                "supersedes": {"type": "string"},
+                "quote": {"type": "string"},
+                "source": {"type": "object"},
+                "note": {"type": "string"}
+              }
+            }
+          },
+          "change_log": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["from", "to", "from_source", "to_source", "quote", "explicit"],
+              "properties": {
+                "from": {"type": "string"},
+                "to": {"type": "string"},
+                "from_source": {"type": "object"},
+                "to_source": {"type": "object"},
+                "quote": {"type": "string"},
+                "explicit": {"type": "boolean"}
+              }
+            }
+          },
+          "pending": {"type": "string"},
+          "note": {"type": "string"},
+          "all_statements": {"type": "array"}
+        }
+      }
+    },
+    "skipped_commercial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "mail_number", "paragraph", "quote", "reason"],
+        "properties": {
+          "file": {"type": "string"},
+          "mail_number": {"type": "integer"},
+          "paragraph": {"type": "integer"},
+          "quote": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": ["mails", "requirements", "confirmed", "needs_review"],
+      "properties": {
+        "mails": {"type": "integer"},
+        "paragraphs": {"type": "integer"},
+        "statements": {"type": "integer"},
+        "requirements": {"type": "integer"},
+        "confirmed": {"type": "integer"},
+        "needs_review": {"type": "integer"},
+        "with_changes": {"type": "integer"},
+        "with_overrides": {"type": "integer"},
+        "skipped_commercial": {"type": "integer"},
+        "english_share": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "reason"],
+        "properties": {"file": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    }
+  }
+}

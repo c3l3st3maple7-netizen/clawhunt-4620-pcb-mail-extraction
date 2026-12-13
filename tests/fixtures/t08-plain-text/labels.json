@@ -1,0 +1,30 @@
+{
+ "thread": "t08-plain-text",
+ "notes": "Plain-text exports with a Date header line, a quoted '-----Original Message-----' block.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "2 mm",
+   "status": "confirmed"
+  },
+  {
+   "item": "layer_count",
+   "value": "8",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "HASL-LF",
+   "status": "confirmed"
+  },
+  {
+   "item": "base_material",
+   "value": "S1000-2M",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": [
+  "2.10",
+  "20 days"
+ ]
+}

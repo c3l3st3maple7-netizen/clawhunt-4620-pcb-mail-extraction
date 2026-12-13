@@ -1,0 +1,2 @@
+# 运行时没有任何第三方依赖：提取器只用 Python 标准库。
+# 这个文件留空是有意的，方便 `pip install -r requirements.txt` 在干净环境里直接通过。

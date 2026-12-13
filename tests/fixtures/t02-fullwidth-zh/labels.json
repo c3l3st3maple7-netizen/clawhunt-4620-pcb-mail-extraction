@@ -1,0 +1,59 @@
+{
+ "thread": "t02-fullwidth-zh",
+ "notes": "Full-width digits and letters, Chinese punctuation, an override sentence, an open tolerance.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "2 mm",
+   "status": "confirmed",
+   "changes": 1,
+   "overrides": 1
+  },
+  {
+   "item": "layer_count",
+   "value": "4",
+   "status": "confirmed"
+  },
+  {
+   "item": "copper_weight",
+   "value": "1 oz",
+   "status": "confirmed"
+  },
+  {
+   "item": "surface_finish",
+   "value": "HASL-LF",
+   "status": "confirmed"
+  },
+  {
+   "item": "solder_mask_color",
+   "value": "matte black",
+   "status": "confirmed"
+  },
+  {
+   "item": "legend_color",
+   "value": "white",
+   "status": "confirmed"
+  },
+  {
+   "item": "acceptance_standard",
+   "value": "IPC-A-600 Class 2",
+   "status": "confirmed"
+  },
+  {
+   "item": "impedance",
+   "value": "50 ohm ±10%",
+   "status": "confirmed"
+  },
+  {
+   "item": "tolerance",
+   "value": null,
+   "status": "needs_review"
+  }
+ ],
+ "not_requirements": [
+  "２.５０",
+  "５００片",
+  "１５天",
+  "报价"
+ ]
+}

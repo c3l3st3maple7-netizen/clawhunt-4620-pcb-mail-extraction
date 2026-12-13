@@ -1,0 +1,164 @@
+# 门禁原始输出（docs/test-results.txt）
+# 环境：Python 3.12.16 · ruff 0.17.6 · mypy 2.4.1 · pytest 9.2.0
+# 一次跑完：sh scripts/test.sh；下列命令逐条执行，输出原样粘贴
+
+$ python3 -m ruff check .
+All checks passed!
+[exit 0]
+
+$ python3 -m mypy
+Success: no issues found in 19 source files
+[exit 0]
+
+$ python3 -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/bounty-work/poc-4620
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.5.0, cov-7.1.0, hypothesis-6.170.28, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 62 items
+
+tests/test_cli.py ........                                               [ 12%]
+tests/test_extract.py ......................                             [ 48%]
+tests/test_loader.py ...............                                     [ 72%]
+tests/test_normalize.py .......                                          [ 83%]
+tests/test_privacy.py .....                                              [ 91%]
+tests/test_testset.py .....                                              [100%]
+
+============================== 62 passed in 2.73s ==============================
+[exit 0]
+
+$ python3 scripts/score_testset.py --fixtures tests/fixtures --md docs/score-report.md
+{
+ "threads": 13,
+ "mails": 67,
+ "english_share": 0.866,
+ "expected_items": 72,
+ "found_items": 72,
+ "confirmed_items": 69,
+ "needs_review": 3,
+ "needs_review_ratio": 0.042,
+ "missing": [],
+ "wrong_confirmed": [],
+ "status_mismatch": [],
+ "change_mismatch": [],
+ "override_mismatch": [],
+ "false_positives": [],
+ "commercial_leaks": [],
+ "warnings": 1
+}
+per-thread:
+  t01-thickness-change     mails=5 expected=8 found=8 missing=0 wrong=0 fp=0 needs_review=0.0
+  t02-fullwidth-zh         mails=5 expected=9 found=9 missing=0 wrong=0 fp=0 needs_review=0.111
+  t03-table-body           mails=5 expected=9 found=9 missing=0 wrong=0 fp=0 needs_review=0.0
+  t04-multi-change         mails=6 expected=3 found=3 missing=0 wrong=0 fp=0 needs_review=0.333
+  t05-html-only            mails=5 expected=5 found=5 missing=0 wrong=0 fp=0 needs_review=0.0
+  t06-latin1-qp            mails=5 expected=5 found=5 missing=0 wrong=0 fp=0 needs_review=0.0
+  t07-same-mail-conflict   mails=5 expected=6 found=6 missing=0 wrong=0 fp=0 needs_review=0.167
+  t08-plain-text           mails=5 expected=4 found=4 missing=0 wrong=0 fp=0 needs_review=0.0
+  t09-commercial-only      mails=5 expected=0 found=0 missing=0 wrong=0 fp=0 needs_review=0.0
+  t10-msg-and-broken       mails=5 expected=3 found=3 missing=0 wrong=0 fp=0 needs_review=0.0
+  t11-large-mail           mails=4 expected=3 found=3 missing=0 wrong=0 fp=0 needs_review=0.0
+  t12-unit-variants        mails=6 expected=6 found=6 missing=0 wrong=0 fp=0 needs_review=0.0
+  t13-zh-en-mixed          mails=6 expected=11 found=11 missing=0 wrong=0 fp=0 needs_review=0.0
+[exit 0]
+
+$ python3 -m pcb_mail.cli --input tests/fixtures/t01-thickness-change --stdout
+{
+ "tool": {
+  "name": "pcb-mail-extractor",
+  "version": "2.0.0",
+  "schema": "pcb-mail/2"
+ },
+ "generated_at": "2026-12-13T19:26:41Z",
+ "thread": "t01-thickness-change",
+ "mails": [
+  {
+   "file": "01-2026-11-02.eml",
+   "subject": "PO-8841 LED driver board - build requirements",
+   "sender": "John Carter <john.carter@example-buyer.com>",
+   "date": "Mon, 02 Nov 2026 09:12:00 +0000",
+   "mail_number": 1,
+   "paragraphs": 5
+  },
+  {
+   "file": "02-2026-11-04.eml",
+   "subject": "Re: PO-8841 LED driver board - build requirements",
+   "sender": "John Carter <john.carter@example-buyer.com>",
+   "date": "Wed, 04 Nov 2026 10:02:00 +0000",
+   "mail_number": 2,
+   "paragraphs": 3
+  },
+  {
+   "file": "03-2026-11-06.eml",
+   "subject": "Re: PO-8841 - thickness change",
+   "sender": "John Carter <john.carter@example-buyer.com>",
+   "date": "Fri, 06 Nov 2026 08:40:00 +0000",
+   "mail_number": 3,
+   "paragraphs": 4
+  },
+  {
+   "file": "04-2026-11-09.eml",
+   "subject": "Re: PO-8841 - two more points",
+   "sender": "John Carter <john.carter@example-buyer.com>",
+   "date": "Mon, 09 Nov 2026 15:20:00 +0000",
+   "mail_number": 4,
+   "paragraphs": 4
+  },
+  {
+   "file": "05-2026-11-10.eml",
+   "subject": "Re: PO-8841 - pricing for next batch",
+   "sender": "John Carter <john.carter@example-buyer.com>",
+   "date": "Tue, 10 Nov 2026 11:05:00 +0000",
+   "mail_number": 5,
+   "paragraphs": 1
+  }
+ ],
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "label": "板厚",
+   "value": "2 mm",
+   "status": "confirmed",
+   "quote": "We need the board thickness at 2.0 mm now, changed from 1.60 mm - the enclosure changed after the mechanical review.",
+   "source": {
+    "file": "03-2026-11-06.eml",
+    "mail_number": 3,
+    "paragraph": 2,
+    "char_start": 31,
+    "char_end": 37
+   },
+   "overrides": [],
+   "change_log": [
+    {
+     "from": "1.6 mm",
+     "to": "2 mm",
+     "from_source": {
+      "file": "02-2026-11-04.eml",
+      "mail_number": 2,
+      "paragraph": 2,
+      "char_start": 129,
+      "char_end": 135
+     },
+     "to_source": {
+      "file": "03-2026-11-06.eml",
+      "mail_number": 3,
+      "paragraph": 2,
+      "char_start": 31,
+      "char_end": 37
+     },
+     "quote": "We need the board thickness at 2.0 mm now, changed from 1.60 mm - the enclosure changed after the mechanical review.",
+     "explicit": true
+    }
+   ],
+   "pending": "",
+   "note": "",
+   "all_statements": [
+    {
+     "value": "1.6 mm",
+     "status": "confirmed",
+     "quote": "The finished boar
+[exit 0]
+

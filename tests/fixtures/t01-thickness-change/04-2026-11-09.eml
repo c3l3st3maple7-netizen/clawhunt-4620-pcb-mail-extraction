@@ -1,0 +1,16 @@
+From: John Carter <john.carter@example-buyer.com>
+To: engineering@example-pcb.com
+Subject: Re: PO-8841 - two more points
+Date: Mon, 09 Nov 2026 15:20:00 +0000
+Message-ID: <04-2026-11-09@example-buyer.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Two more points from engineering:
+
+Solder mask should be matte black, and the legend white.
+
+Impedance on the USB pair must be 90 ohm +/- 10%.
+
+John

@@ -1,0 +1,13 @@
+From: Emily Watts <emily.watts@example-buyer.com>
+To: engineering@example-pcb.com
+Subject: Re: RFQ 22-1140 sensor board stack-up
+Date: Wed, 04 Nov 2026 09:30:00 +0000
+Message-ID: <02-2026-11-04@example-buyer.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+One correction: the tolerance on the outline is =C2=B10.2 mm, not what the dr=
+awing says.
+
+Emily

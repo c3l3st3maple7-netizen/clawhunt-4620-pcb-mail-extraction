@@ -1,0 +1,37 @@
+{
+ "thread": "t12-unit-variants",
+ "notes": "Inches, a fraction of an ounce, mils, the ohm sign, IPC-6012 and via-in-pad wording.",
+ "requirements": [
+  {
+   "item": "board_thickness",
+   "value": "0.062 \"",
+   "status": "confirmed"
+  },
+  {
+   "item": "copper_weight",
+   "value": "1/2 oz",
+   "status": "confirmed"
+  },
+  {
+   "item": "tolerance",
+   "value": "±4 mil",
+   "status": "confirmed"
+  },
+  {
+   "item": "impedance",
+   "value": "50 ohm ±10%",
+   "status": "confirmed"
+  },
+  {
+   "item": "acceptance_standard",
+   "value": "IPC-6012 Class 3",
+   "status": "confirmed"
+  },
+  {
+   "item": "via_plug",
+   "value": "resin filled",
+   "status": "confirmed"
+  }
+ ],
+ "not_requirements": []
+}

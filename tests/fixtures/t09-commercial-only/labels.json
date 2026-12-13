@@ -1,0 +1,12 @@
+{
+ "thread": "t09-commercial-only",
+ "notes": "No requirement at all: a bare mention of thickness must stay out of the output.",
+ "requirements": [],
+ "not_requirements": [
+  "3.40",
+  "400 pcs",
+  "14 days",
+  "30%",
+  "invoice"
+ ]
+}
